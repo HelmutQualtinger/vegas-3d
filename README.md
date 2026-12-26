@@ -57,7 +57,7 @@ sh tools/check.sh
 
 - Many building heights are estimated, and the procedural sights are stylized.
 - Sight names and model credits are not translated.
-- Not tested with a real ergometer.
+- Tested with a real ergometer AX4000 from Christopeit.
 
 ## Credits
 
