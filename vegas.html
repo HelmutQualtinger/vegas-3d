@@ -2792,6 +2792,28 @@ const RIDE = (() => {
     band.forEach((c, k) => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.101 - k * 0.002, 0.0036, 6, 32), shiny(c, 120)); t.rotation.x = Math.PI / 2; t.position.y = 0.008 + k * 0.0065; hat.add(t); });
     return hat;
   }
+  function headdress() {                                                      // your rider: a feather headdress instead of the hat, with a beaded band and a trail down the back (rider mesh coordinates, metres)
+    const pos = [], col = [], c = new THREE.Color(), UPV = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3();
+    const tri = (a, b, d, hex) => { c.setHex(hex); for (const p of [a, b, d]) { pos.push(p.x, p.y, p.z); col.push(c.r, c.g, c.b); } };
+    function feather(root, dir, len, wide) {                                  // flat blade: red tuft at the root, white, dark tip
+      const d = dir.clone().normalize(); side.crossVectors(d, Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : UPV).normalize();
+      if (Math.abs(d.x) < 0.95) side.crossVectors(d, new THREE.Vector3(1, 0, 0)).normalize();       // turned to face forward and back
+      const at = (t, w) => [-1, 1].map(k => root.clone().addScaledVector(d, len * t).addScaledVector(side, k * wide * w));
+      const rows = [[0, 0.15, 0xd01414], [0.2, 0.55, 0xd01414], [0.45, 1, 0xfffaf0], [0.68, 0.95, 0xfffaf0], [0.86, 0.65, 0x1c120c], [1, 0.08, 0x1c120c]];
+      for (let i = 0; i + 1 < rows.length; i++) { const [a, b] = at(rows[i][0], rows[i][1]), [e, f] = at(rows[i + 1][0], rows[i + 1][1]), hex = i === 0 ? rows[0][2] : rows[i + 1][2]; tri(a, b, f, hex); tri(a, f, e, hex); }
+    }
+    const HEAD = new THREE.Vector3(0.3, 1.045, 0.012);
+    for (let i = 0; i <= 14; i++) { const a = (i / 14 - 0.5) * 3.7, out = new THREE.Vector3(0, Math.cos(a), Math.sin(a));   // the crown, ear to ear over the top, swept back
+      feather(HEAD.clone().addScaledVector(out, 0.1).add(new THREE.Vector3(0.035, 0, 0)), out.clone().add(new THREE.Vector3(-0.45, 0, 0)), 0.31 - 0.07 * Math.abs(a) / 1.85, 0.022); }
+    for (let i = 0; i < 7; i++) { const t = i / 6, root = new THREE.Vector3(0.2 - 0.38 * t, 1.04 - 0.2 * t, 0.012);    // the trail along the back, two rows
+      for (const k of [-1, 1]) feather(root.clone().add(new THREE.Vector3(0, 0, k * 0.035)), new THREE.Vector3(-0.55, 0.45, k * 0.75), 0.17 - 0.04 * t, 0.022); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const group = new THREE.Group(), feathers = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));       // unlit: the feathers stay bright, also at night
+    feathers.frustumCulled = false; feathers.castShadow = true; group.add(feathers);
+    [[0x19a3b8, 0], [0xc01818, 0.016], [0xf2c230, -0.016]].forEach(([hex, dy]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.008, 6, 40), new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.3 }));
+      t.rotation.x = Math.PI / 2; t.position.set(HEAD.x, HEAD.y + dy, HEAD.z); group.add(t); });
+    return group;
+  }
   function fringe(mesh) {                                                     // rainbow fringe hanging from the sleeves and the outer side of the chaps
     const P = mesh.geometry.attributes.position, pos = [], col = [], c = new THREE.Color(), seen = new Set();
     for (let k = 0; k < P.count; k++) {
@@ -2805,10 +2827,10 @@ const RIDE = (() => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
   }
-  function twinkles(mesh, col) {                                              // points of light on the outfit and the hat, and a soft halo round the rider
+  function twinkles(mesh, col, hatted = true) {                                              // points of light on the outfit and the hat, and a soft halo round the rider
     const P = mesh.geometry.attributes.position, pos = [], ph = [];
     for (let k = 0; k < 90; k++) { const i = Math.floor((k + 0.5) / 90 * P.count); pos.push(P.getX(i), P.getY(i) + 0.012, P.getZ(i) * 1.05); ph.push((k * 0.618) % 1); }
-    for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; pos.push(0.3 + 0.24 * Math.cos(a), 1.1 + 0.02 * Math.cos(a * 2), 0.215 * Math.sin(a)); ph.push((k * 0.377) % 1); }
+    for (let k = 0; k < (hatted ? 16 : 0); k++) { const a = k / 16 * TAU; pos.push(0.3 + 0.24 * Math.cos(a), 1.1 + 0.02 * Math.cos(a * 2), 0.215 * Math.sin(a)); ph.push((k * 0.377) % 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('ph', new THREE.Float32BufferAttribute(ph, 1));
     const stars = new THREE.Points(g, new THREE.ShaderMaterial({
       uniforms: { uT: SPARK, uNight: TRAFFIC_GLOW, uCol: { value: new THREE.Color(col) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -2846,7 +2868,7 @@ const RIDE = (() => {
           const hat = cowboyHat(shirt, PRIDE); hat.position.set(0.3, 1.04, 0.012); hat.rotation.z = -0.12; hat.scale.set(1.16, 1.1, 1.16);
           const scarf = new THREE.Group(); PRIDE.forEach((c, k) => { const t = new THREE.Mesh(new THREE.ConeGeometry(0.075 - k * 0.011, 0.14 - k * 0.02, 3), shiny(c, 120)); t.position.set(k * 0.004, k * 0.009, 0); scarf.add(t); });
           scarf.position.set(0.31, 0.83, 0); scarf.rotation.set(0, Math.PI / 2, Math.PI - 0.5);
-          body.add(hat, scarf, fringe(body), ...twinkles(body, shirt));
+          body.add(i ? hat : headdress(), scarf, fringe(body), ...twinkles(body, shirt, i > 0));
         }
         wh[0] = m.getObjectByName('WheelR'); wh[1] = m.getObjectByName('WheelF');
         if (wh[0] && wh[1]) { b.g.add(m); b.wheels = wh; b.model = m; b.g.visible = true; }
