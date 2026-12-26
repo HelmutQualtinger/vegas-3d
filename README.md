@@ -22,7 +22,7 @@ Shared files come from [manhattan-3d](https://github.com/HelmutQualtinger/manhat
 
 - Loop of about 20 km: Welcome sign, north on Las Vegas Boulevard to the STRAT, back on Sammy Davis Jr. and Frank Sinatra Drive to Russell Road (400 m north of the start).
 - Rules and settings as in Manhattan: same power physics, resistance levels 7 to 15, four companion riders, two white tigers, camera modes, ride log, traffic, sounds, night sky.
-- Rat Pack radio: starting a ride opens the Jango station https://www.jango.com/stations/269167447 in a small window (switch in the options; needs a connection and allowed pop-ups).
+- Rat Pack radio: a ride plays an internet radio stream in the page: [Crooner Radio](https://www.croonerradio.fr/), Exclusively Frank Sinatra or [Ella Radio: Sinatra Style](https://www.ella-radio.de/). Station and on/off in the options.
 - Riders: glittering show cowboys with cowboy hats and rainbow trim, one colour each, glowing at night; your own rider wears a dark red jersey.
 - Camera button or V: drone behind you, three wide views circling you with the horizon in the middle, your own eyes, a close circling drone.
 - `vegas.html?ride=sim` starts a simulated ride (Up/Down arrows set the speed). With the ergometer: *Connect ergometer (Bluetooth)*, or in `~/Ergometer` run `uv run ergometer.py --panel --site ~/Vegas` and open `http://127.0.0.1:8050/site/vegas.html?ride=1`.
