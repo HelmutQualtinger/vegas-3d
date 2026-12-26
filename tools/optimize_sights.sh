@@ -7,7 +7,7 @@ mkdir -p sights_opt
 for k in luxor bellagio eiffel colosseum ship tent; do opt sights_models/$k/scene.gltf $k; done
 opt sights_models/augustus/scene.gltf augustus 0.03
 opt sights_models/ship2/scene.gltf ship2 0.4
-# (gondola downloaded but not used)
+opt sights_models/gondola/scene.gltf gondola 0.2                    # cloned several times on the Venetian canal
 # the lion comes inside a backdrop sphere: drop that mesh
 python3 -I -c "import json;p='sights_models/lion/';g=json.load(open(p+'scene.gltf'));g['nodes'][1]['children']=[3];g['nodes'][2].pop('mesh',None);json.dump(g,open(p+'nobackdrop.gltf','w'))"
 opt sights_models/lion/nobackdrop.gltf lion

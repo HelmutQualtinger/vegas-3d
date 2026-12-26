@@ -106,7 +106,7 @@
     ['of', 'von', 'di', 'sur', 'из'],
     ['You', 'Du', 'Tu', 'Toi', 'Ты'],
     ['Liberace', 'Liberace', 'Liberace', 'Liberace', 'Либераче'], ['Siegfried', 'Siegfried', 'Siegfried', 'Siegfried', 'Зигфрид'],        // names of the four companions
-    ['Roy', 'Roy', 'Roy', 'Roy', 'Рой'], ['Sly', 'Sly', 'Sly', 'Sly', 'Слай'],
+    ['Roy', 'Roy', 'Roy', 'Roy', 'Рой'], ['Franky Boy', 'Franky Boy', 'Franky Boy', 'Franky Boy', 'Фрэнки Бой'],
     ['Finished in', 'Im Ziel nach', 'Arrivo in', 'Arrivée en', 'Финиш за'],
     ['Times Square (LED screens)', 'Times Square (LED-Bildschirme)', 'Times Square (schermi LED)', 'Times Square (écrans LED)', 'Таймс-сквер (LED-экраны)'],
     ["Jet d'eau (Reservoir)", "Jet d'eau (Reservoir)", "Jet d'eau (Reservoir)", "Jet d'eau (réservoir)", 'Фонтан-гейзер (водохранилище)'],

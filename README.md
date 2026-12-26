@@ -6,6 +6,8 @@ A stylized 3D Las Vegas Strip in the browser with a ride for an indoor bike: a 2
 
 **Play it: https://helmutqualtinger.github.io/vegas-3d/** (Chrome, Edge or Brave; about 23 MB to load).
 
+The published page counts visits with [GoatCounter](https://www.goatcounter.com/) (no cookies); local copies are not counted.
+
 Locally, open `vegas.html` (internet needed for three.js). `sh tools/deploy_pages.sh` publishes the current page to the `gh-pages` branch.
 
 ## After cloning

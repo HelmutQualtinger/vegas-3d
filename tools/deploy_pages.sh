@@ -9,7 +9,7 @@ for f in $FILES; do cp "$f" "$T/"; done        # only these files: never the tok
 # the start address redirects to the game; link previews do not run scripts, so it carries the preview tags of vegas.html itself
 { printf '<!doctype html><meta charset="utf-8"><title>Las Vegas Strip 3D</title>\n'
   grep -E '^<meta (property="og:|name="twitter:)' vegas.html
-  printf '<script>location.replace("vegas.html" + location.search + location.hash)</script>\n<a href="vegas.html">Las Vegas Strip 3D</a>\n'; } > "$T/index.html"
+  printf '<script>try { sessionStorage.setItem("from", document.referrer) } catch {}; location.replace("vegas.html" + location.search + location.hash)</script>\n<a href="vegas.html">Las Vegas Strip 3D</a>\n'; } > "$T/index.html"
 touch "$T/.nojekyll"
 NAME=$(git config user.name); MAIL=$(git config user.email)
 git -C "$T" init -q -b gh-pages

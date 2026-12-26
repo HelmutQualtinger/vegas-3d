@@ -17,6 +17,7 @@ the lion's backdrop is removed and it is recoloured gold, the Bellagio model's f
 | ship | Pirate Ship | Oleg Muzyka | CC Attribution | https://sketchfab.com/3d-models/pirate-ship-fe0ea2cee119476fb1a7524d5ff380dc |
 | ship2 | Pirate ship | MatthewBlake | CC Attribution | https://sketchfab.com/3d-models/pirate-ship-58dc459da0f6454abcc2b9a13eb00954 |
 | tent | Circus Tent | Katarina 3D | CC Attribution | https://sketchfab.com/3d-models/circus-tent-8908c5144b9349c4a98c89895bd3c26a |
+| gondola | Gondola | yanix | CC Attribution | https://sketchfab.com/3d-models/gondola-96b119c7b37643f0ab198b50e22ae906 |
 | statue_of_liberty | Statue Of Liberty Low Poly | e-sfera | CC Attribution | https://sketchfab.com/3d-models/e899267a0951468aaa868e5daf22c290 |
 | empire_state_building | Empire State Building | NanoRay | CC Attribution | https://sketchfab.com/3d-models/empire-state-building-2174e71baa1d43e896461ed149dad54a |
 | chrysler_building | Chrysler Building | NanoRay | CC Attribution | https://sketchfab.com/3d-models/chrysler-building-26be9287b12d4234af009e4162135897 |
@@ -101,3 +102,10 @@ licensed CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: idle 
 ## Stars
 
 [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD-3-Clause). three.js: MIT.
+
+## Live data on the zeppelin
+
+- Temperature: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+- Name of the town: [BigDataCloud](https://www.bigdatacloud.com/) reverse geocoding for browsers.
+
+Both are only asked with the position rounded to about 1 km, and only after the browser permits geolocation (otherwise the temperature of Las Vegas is requested).
