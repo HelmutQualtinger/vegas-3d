@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Las Vegas Strip 3D</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Las Vegas Strip 3D">
+<meta property="og:description" content="Ride the Las Vegas Strip in 3D: show cowboys, two white tigers, fireworks, day and night. Runs in the browser, with or without an indoor bike.">
+<meta property="og:url" content="https://helmutqualtinger.github.io/vegas-3d/">
+<meta property="og:image" content="https://helmutqualtinger.github.io/vegas-3d/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Las Vegas Bike Race poster: cyclists and two white tigers on the Strip with fireworks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Las Vegas Strip 3D">
+<meta name="twitter:description" content="Ride the Las Vegas Strip in 3D: show cowboys, two white tigers, fireworks, day and night. Runs in the browser, with or without an indoor bike.">
+<meta name="twitter:image" content="https://helmutqualtinger.github.io/vegas-3d/og-image.jpg">
 <meta name="description" content="3D model of the Las Vegas Strip with an ergometer ride, day and night.">
 <style>
   :root {
@@ -63,6 +75,13 @@
   #rideHud table { width: auto; min-width: 150px; border-collapse: collapse; margin: 4px auto 0; font-size: 11px; font-variant-numeric: tabular-nums; }
   #rideHud td { padding: 0 3px; white-space: nowrap; } #rideHud td.sp { width: 14px; } #rideHud td.r { text-align: right; } #rideHud i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
   #rideHud .rbtn { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; } #rideHud .rbtn button { white-space: nowrap; padding: 1px 7px; } #rhMsg { flex-basis: 100%; margin-left: 0 !important; line-height: 1.25; }
+  @media (max-width: 600px) {                       /* upright phone: the dock starts below the top buttons and the compass, the ride display fits the width */
+    #dock { top: 92px; width: min(290px, calc(100vw - 24px)); max-height: calc(100vh - 104px); }
+    #pDash { top: 92px; }
+    #dock .fp, #dock #sightsBtn { max-width: 210px; }
+    #rideHud { width: calc(100vw - 12px); box-sizing: border-box; padding: 6px 6px; }
+    #rideHud .rvals { gap: 0 4px; } #rideHud table { font-size: 9px; min-width: 0; letter-spacing: -0.2px; } #rideHud td { padding: 0 1px; } #rideHud td.sp { width: 3px; } #rideHud i { width: 6px; height: 6px; margin-right: 2px; }
+  }
   #rideHud button { cursor: pointer; font: inherit; font-size: 12px; background: rgba(255,255,255,0.08); color: var(--panel-fg); border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
   #langBtn { position: fixed; right: 82px; top: 24px; width: 40px; height: 28px; z-index: 8; border: 1px solid rgba(255,255,255,0.7); border-radius: 4px; background-size: cover; background-position: center; cursor: pointer; padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
   #langMenu { position: fixed; right: 82px; top: 58px; z-index: 9; display: flex; flex-direction: column; background: rgba(18,24,32,0.94); border-radius: 6px; padding: 4px; min-width: 140px; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
@@ -206,6 +225,7 @@
   const KEY = 'vegasSettings'; let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { }
   S.panels = S.panels || {}; S.inputs = S.inputs || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };      // panel positions, minimized state, display options, ride settings
+  const phone = matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches;      // phone, upright or sideways: the panels start minimized
   document.querySelectorAll('.fp').forEach(el => {
     const bar = el.querySelector('.fpBar'), btn = el.querySelector('.fpMin');
     const toggle = () => { el.classList.toggle('min'); btn.innerHTML = el.classList.contains('min') ? '+' : '&ndash;'; };
@@ -216,6 +236,7 @@
       el.classList.toggle('min', !!P.min); btn.innerHTML = P.min ? '+' : '&ndash;';
       if (P.free && parseFloat(P.left) < innerWidth - 60 && parseFloat(P.top) < innerHeight - 30) { el.classList.add('free'); el.style.left = P.left; el.style.top = P.top; el.style.right = 'auto'; if (P.width) el.style.width = P.width; }
     }
+    if (phone) { el.classList.add('min'); btn.innerHTML = '+'; }              // whatever was stored; they can be opened as usual
     btn.addEventListener('click', keep); bar.addEventListener('dblclick', e => { if (e.target !== btn) keep(); });
     let d = null;
     bar.addEventListener('pointerdown', e => {
@@ -807,17 +828,36 @@ const stepTraffic = (() => {
   };
   /* yellow lane: vehicles keep 6 m off the route on streets that run along it, are never stopped on or beside it (they drive on and clear it), and keep a gap
    * to the vehicle ahead in the same direction (a spatial hash of last frame's positions) */
-  let rgrid = null, RR = null;
+  let rgrid = null, RR = null, rwide = null;                       // rwide: coarse cells near the route, so that only vehicles there are looked at closely
   const nearRoute = (x, u, r) => {
     let bi = -1, bd = r * r; const kx = Math.floor(x / 0.1), ku = Math.floor(u / 0.1);
     for (let a = kx - 1; a <= kx + 1; a++) for (let b = ku - 1; b <= ku + 1; b++) { const l = rgrid.get(a * 4096 + b); if (!l) continue; for (const i of l) { const d = (RR.RX[i] - x) ** 2 + (RR.RU[i] - u) ** 2; if (d < bd) { bd = d; bi = i; } } }
     return bi;
   };
   const cgrid = new Map(), CELL = 0.15;
+  /* The yellow lane during the ride. CLEAR: distance of a vehicle's centre line from the middle of the lane at which nothing on the lane can be hit.
+   * Vehicles along the route keep that distance; crossing ones wait before the lane while somebody is within 80 m of the crossing, and nobody ever stops on it. */
+  const CLEAR = 0.055, WIDE = 0.25;
+  const ridersNear = (x, u) => TRAFFIC_AVOID.xs.some((xs, k) => (xs - x) ** 2 + (TRAFFIC_AVOID.us[k] - u) ** 2 < 0.64);
+  const routeDir = i => { const a = Math.max(0, i - 3), b = Math.min(RR.RX.length - 1, i + 3), tx = RR.RX[b] - RR.RX[a], tu = RR.RU[b] - RR.RU[a], h = Math.hypot(tx, tu) || 1; return [tx / h, tu / h]; };
+  function laneState(v) {                                             // { on: across the lane now, stop: metres of free way (units) before a crossing it has to wait at }
+    const c = Math.cos(v.th), s = Math.sin(v.th), hl = v.T.bus ? 0.062 : 0.025, res = { on: false, stop: 1 };
+    if (!rwide.has(Math.floor(v.px / WIDE) * 4096 + Math.floor(v.pu / WIDE))) return res;
+    for (const d of [-hl, 0, hl, hl + 0.02, hl + 0.04, hl + 0.06, hl + 0.08, hl + 0.1, hl + 0.13]) {
+      const x = v.px + c * d, u = v.pu + s * d, i = nearRoute(x, u, CLEAR - 0.005);
+      if (i < 0) continue;
+      const [tx, tu] = routeDir(i);
+      if (Math.abs(c * tx + s * tu) > 0.8) continue;                  // running along the lane, not across it
+      if (d <= hl) res.on = true;
+      else if (ridersNear(x, u)) { res.stop = d - hl; break; }
+    }
+    return res;
+  }
   return function stepTraffic(dt) {
     if (!trafficGroup.visible) return;
     dt = Math.min(dt, 0.1);
-    if (!rgrid && typeof RIDE !== 'undefined') { RR = RIDE.route; rgrid = new Map(); for (let i = 0; i < RR.RX.length; i++) { const k = Math.floor(RR.RX[i] / 0.1) * 4096 + Math.floor(RR.RU[i] / 0.1); let l = rgrid.get(k); if (!l) rgrid.set(k, l = []); l.push(i); } }
+    if (!rgrid && typeof RIDE !== 'undefined') { RR = RIDE.route; rgrid = new Map(); rwide = new Set(); for (let i = 0; i < RR.RX.length; i++) { const k = Math.floor(RR.RX[i] / 0.1) * 4096 + Math.floor(RR.RU[i] / 0.1); let l = rgrid.get(k); if (!l) rgrid.set(k, l = []); l.push(i);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) rwide.add((Math.floor(RR.RX[i] / WIDE) + a) * 4096 + Math.floor(RR.RU[i] / WIDE) + b); } }
     cgrid.clear();
     for (const v of all) if (v.px !== undefined) { const k = Math.floor(v.px / CELL) * 4096 + Math.floor(v.pu / CELL); let l = cgrid.get(k); if (!l) cgrid.set(k, l = []); l.push(v); }
     beamMat.opacity = Math.min(1, TRAFFIC_GLOW.value) * 0.95; for (const T of types) T.beams.visible = beamMat.opacity > 0.02;
@@ -845,7 +885,12 @@ const stepTraffic = (() => {
         if (gf < 0.05 && brake > 0.5) { v.wait = (v.wait || 0) + dt; if (v.wait > 8) { v.ghost = 1.5; v.wait = 0; } } else v.wait = 0;   // after 8 s the vehicle ignores the one ahead for 1.5 s
         tgt = Math.min(tgt, gf);
       }
-      v.f += (tgt - v.f) * (1 - Math.exp(-dt * (tgt < v.f ? 4 : 1.2)));
+      if (TRAFFIC_AVOID.on && rgrid && v.px !== undefined) {
+        const L = laneState(v);
+        if (L.on) { tgt = ridersNear(v.px, v.pu) ? 1.8 : 1; v.wait = 0; if (v.f < 0.6) v.f = 0.6; }   // on the lane: get off it, whatever is ahead
+        else if (L.stop < 1) tgt = Math.min(tgt, Math.max(0, (L.stop - 0.015) / 0.07));
+      }
+      v.f += (tgt - v.f) * (1 - Math.exp(-dt * (tgt < v.f ? 6 : 1.2)));
       const ve = v.v * v.f;
       v.t += v.dir * ve * dt;
       const st0 = streets[v.st];
@@ -869,12 +914,26 @@ const stepTraffic = (() => {
         const ex = x - v.px, eu = u - v.pu;
         if (Math.hypot(ex, eu) > 5e-4) v.th += Math.atan2(Math.sin(Math.atan2(eu, ex) - v.th), Math.cos(Math.atan2(eu, ex) - v.th)) * Math.min(1, dt * 8);
       }
-      const th = v.th, c = Math.cos(th), s = Math.sin(th), a = v.T.mesh.instanceMatrix.array, o = v.idx * 16, ry = roadY(v.px, v.pu);
+      const th = v.th, c = Math.cos(th), s = Math.sin(th), a = v.T.mesh.instanceMatrix.array, o = v.idx * 16;
+      // drawn position: vehicles running along the lane are held CLEAR of it (their own street may lie on the route or close to it)
+      let ox = 0, ou = 0, hide = false;
+      if (TRAFFIC_AVOID.on && rgrid && rwide.has(Math.floor(v.px / WIDE) * 4096 + Math.floor(v.pu / WIDE))) {
+        const i = nearRoute(v.px, v.pu, CLEAR);
+        if (i >= 0) { const [tx, tu] = routeDir(i);
+          if (Math.abs(c * tx + s * tu) > 0.8) { const nx = -tu, nu = tx, lat = (v.px - RR.RX[i]) * nx + (v.pu - RR.RU[i]) * nu;
+            if (!v.side || Math.abs(lat) > 0.02) v.side = Math.abs(lat) > 0.005 ? Math.sign(lat) : (c * tx + s * tu > 0 ? -1 : 1);   // else to the right of its own direction
+            const want = v.side * CLEAR - lat; ox = nx * want; ou = nu * want; } }
+        const hl = (v.T.bus ? 0.062 : 0.025) + 0.011, hw = (v.T.bus ? 0.0127 : 0.0096) + 0.005;       // last resort: never drawn through a rider or a tiger
+        for (let k = 0; k < TRAFFIC_AVOID.xs.length && !hide; k++) { const ex = TRAFFIC_AVOID.xs[k] - v.px - ox, eu = TRAFFIC_AVOID.us[k] - v.pu - ou; hide = Math.abs(ex * c + eu * s) < hl && Math.abs(eu * c - ex * s) < hw; }
+      }
+      v.ux = v.px + ox; v.uu = v.pu + ou; v.hidden = hide;
+      const ry = roadY(v.ux, v.uu);
       if (v.ry !== undefined) { const d = Math.hypot(v.px - v.ox, v.pu - v.ou); if (d > 2e-5) { const p = Math.atan2(ry - v.ry, d); v.pitch = (v.pitch || 0) + (p - (v.pitch || 0)) * Math.min(1, d / 0.03); } }   // pitch: the slope of the road over the last metres driven
       v.ry = ry; v.ox = v.px; v.ou = v.pu;
       const cp = Math.cos(v.pitch || 0), sp = Math.sin(v.pitch || 0);
       a[o] = c * cp; a[o + 1] = sp; a[o + 2] = -s * cp; a[o + 3] = 0; a[o + 4] = -c * sp; a[o + 5] = cp; a[o + 6] = s * sp; a[o + 7] = 0;
-      a[o + 8] = s; a[o + 9] = 0; a[o + 10] = c; a[o + 11] = 0; a[o + 12] = v.px; a[o + 13] = ry + 0.004; a[o + 14] = -v.pu; a[o + 15] = 1;
+      a[o + 8] = s; a[o + 9] = 0; a[o + 10] = c; a[o + 11] = 0; a[o + 12] = v.ux; a[o + 13] = ry + 0.004; a[o + 14] = -v.uu; a[o + 15] = 1;
+      if (hide) a.fill(0, o, o + 12);
     }
     for (const T of types) T.mesh.instanceMatrix.needsUpdate = true;
   };
@@ -2624,7 +2683,7 @@ const RIDE = (() => {
     });
   }
   const gauss = () => { let a = 0; while (!a) a = Math.random(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(TAU * Math.random()); };
-  const riders = NAMES.map((name, i) => ({ name, col: COLS[i], lane: LANES[i], bike: makeBike(COLS[i], MODELG, { shorts: 0x8a5632, skin: 0xd9ad8a, sock: HCOLS[i] }), s: 0, v: 0, P: 0, Pavg: 0, phi: 0, z: 0, ph: [0, 0], per: [50, 110] }));
+  const riders = NAMES.map((name, i) => ({ name, col: COLS[i], lane: LANES[i], bike: makeBike(COLS[i], MODELG, { shorts: i ? 0x8a5632 : 0x17171b, skin: 0xd9ad8a, sock: HCOLS[i] }), s: 0, v: 0, P: 0, Pavg: 0, phi: 0, z: 0, ph: [0, 0], per: [50, 110] }));
   const bikes = new THREE.Group(); bikes.visible = false; content.add(bikes); for (const r of riders) { r.bike.g.visible = false; bikes.add(r.bike.g); }      // a rider is shown only once the model is attached
   /* ---- two white tigers (as in the Siegfried & Roy show): they wait at the start, set off once you are 3 m ahead and then keep 3 m behind you, one a little to the left, one to the right; they stand when you stop ---- */
   const mkAnimal = () => ({ g: new THREE.Group(), P: null, s: 0, v: 0, qInit: false, qT: new THREE.Quaternion(), mA: new THREE.Matrix4(), f: new THREE.Vector3(), u: new THREE.Vector3(), l: new THREE.Vector3() });
@@ -2682,7 +2741,7 @@ const RIDE = (() => {
   }
   /* ---- the riders' show-cowboy outfits: sequinned shirt and chaps, cowboy hat, rainbow neckerchief, hat band and fringe, twinkles and a glow that is strongest at night ---- */
   const SPARK = { value: 0 }, PRIDE = [0xe40303, 0xff8c00, 0xffed00, 0x00b34a, 0x2f7bff, 0xa23bd1];
-  const SHOW = [[0xff2fa0, 0x7a2cff], [0x00d8ff, 0x2440ff], [0xffd21f, 0xff6a00], [0x9dff2f, 0x00a98f], [0xc04dff, 0xff2f6a]];   // [shirt and hat, chaps] per rider
+  const SHOW = [[0x8b0016, 0x17171b], [0x00d8ff, 0x2440ff], [0xffd21f, 0xff6a00], [0x9dff2f, 0x00a98f], [0xc04dff, 0xff2f6a]];   // [shirt and hat, chaps] per rider; the first one (you) wears a dark red jersey with black shorts
   function sequins(mat, cell) {                                               // every cell of the surface is a sequin: its own brightness, some flash white in turn
     mat.onBeforeCompile = sh => {
       sh.uniforms.uT = SPARK; sh.uniforms.uNight = TRAFFIC_GLOW;
