@@ -1,6 +1,12 @@
 # Las Vegas Strip 3D
 
-The Manhattan 3D game (`~/Manhatten`) moved to the Las Vegas Strip. Open `vegas.html` in Chrome, Edge or Brave (internet needed for three.js).
+![Night ride on the Strip: show-cowboy riders and two white tigers passing the Paris Eiffel Tower](docs/night.jpg)
+
+A stylized 3D Las Vegas Strip in the browser with a ride for an indoor bike: a 20 km loop, five glittering show cowboys, two white tigers, day and night with a real star sky, fireworks at the STRAT and a rocket launch at the finish. It is the [Manhattan 3D game](https://github.com/HelmutQualtinger/manhattan-3d) moved to Las Vegas.
+
+**Play it: https://helmutqualtinger.github.io/vegas-3d/** (Chrome, Edge or Brave; about 23 MB to load).
+
+Locally, open `vegas.html` (internet needed for three.js). `sh tools/deploy_pages.sh` publishes the current page to the `gh-pages` branch.
 
 ## After cloning
 
@@ -18,6 +24,7 @@ Shared files come from [manhattan-3d](https://github.com/HelmutQualtinger/manhat
 - Rules and settings as in Manhattan: same power physics, resistance levels 7 to 15, four companion riders, two white tigers, camera modes, ride log, traffic, sounds, night sky.
 - Rat Pack radio: starting a ride opens the Jango station https://www.jango.com/stations/269167447 in a small window (switch in the options; needs a connection and allowed pop-ups).
 - Riders: glittering show cowboys with cowboy hats and rainbow trim, one colour each, glowing at night.
+- Camera button or V: drone behind you, three wide views circling you with the horizon in the middle, your own eyes, a close circling drone.
 - `vegas.html?ride=sim` starts a simulated ride (Up/Down arrows set the speed). With the ergometer: *Connect ergometer (Bluetooth)*, or in `~/Ergometer` run `uv run ergometer.py --panel --site ~/Vegas` and open `http://127.0.0.1:8050/site/vegas.html?ride=1`.
 - The log is saved as `vegas_log_YYYYMMDD_HHMM.csv`.
 
@@ -51,3 +58,7 @@ sh tools/check.sh
 - Many building heights are estimated, and the procedural sights are stylized.
 - Sight names and model credits are not translated.
 - Not tested with a real ergometer.
+
+## Credits
+
+Models and data with their licences: [ATTRIBUTION.md](ATTRIBUTION.md). Map data © OpenStreetMap contributors (ODbL).
