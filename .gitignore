@@ -1,0 +1,16 @@
+.sketchfab_token
+data_raw/
+sights_models/
+sights_opt/
+__pycache__/
+.DS_Store
+# generated or downloaded assets: sh tools/restore_assets.sh brings them back
+rider_data.js
+tiger_data.js
+sights_data.js
+stars_data.js
+milkyway_data.js
+messier_images.js
+messier_photo_urls.js
+vegas_buildings.json
+route.json

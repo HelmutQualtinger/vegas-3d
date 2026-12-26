@@ -1,0 +1,53 @@
+# Las Vegas Strip 3D
+
+The Manhattan 3D game (`~/Manhatten`) moved to the Las Vegas Strip. Open `vegas.html` in Chrome, Edge or Brave (internet needed for three.js).
+
+## After cloning
+
+Models and other large data are not in the repository. Rebuild them once (curl, python3, Node and a free [Sketchfab API token](https://sketchfab.com/settings/password) in `.sketchfab_token`):
+
+```sh
+sh tools/restore_assets.sh
+```
+
+Shared files come from [manhattan-3d](https://github.com/HelmutQualtinger/manhattan-3d), the models from Sketchfab, the street data from `vegas.html`.
+
+## Ride
+
+- Loop of about 20 km: Welcome sign, north on Las Vegas Boulevard to the STRAT, back on Sammy Davis Jr. and Frank Sinatra Drive to Russell Road (400 m north of the start).
+- Rules and settings as in Manhattan: same power physics, resistance levels 7 to 15, four companion riders, two white tigers, camera modes, ride log, traffic, sounds, night sky.
+- Rat Pack radio: starting a ride opens the Jango station https://www.jango.com/stations/269167447 in a small window (switch in the options; needs a connection and allowed pop-ups).
+- Riders: glittering show cowboys with cowboy hats and rainbow trim, one colour each, glowing at night.
+- `vegas.html?ride=sim` starts a simulated ride (Up/Down arrows set the speed). With the ergometer: *Connect ergometer (Bluetooth)*, or in `~/Ergometer` run `uv run ergometer.py --panel --site ~/Vegas` and open `http://127.0.0.1:8050/site/vegas.html?ride=1`.
+- The log is saved as `vegas_log_YYYYMMDD_HHMM.csv`.
+
+## Day and night
+
+Panel "Sky", or `?night=1&time=2026-12-26T19:30` (Las Vegas time).
+
+## Sights
+
+Downloaded models: Luxor, Bellagio, Eiffel Tower, Colosseum, Trevi fountain, Augustus, MGM lion, two ships, Circus Circus tent, New York-New York.
+Procedural: Welcome sign, Excalibur, temple, Campanile, Doge's Palace, Rialto, High Roller, Sphere, clown sign, Adventuredome, STRAT, resort signs, fountains.
+
+## Rebuild the map data from OpenStreetMap
+
+Only needed to change the map; OpenStreetMap changes over time.
+
+```sh
+curl -A vegas-3d-viewer/1.0 --data-urlencode data@tools/overpass.ql https://overpass-api.de/api/interpreter -o data_raw/osm.json
+python3 -I tools/build_data.py data_raw/osm.json vegas_buildings.json
+python3 -I tools/build_terrain.py data_raw/terrain_tiles vegas_buildings.json
+python3 -I tools/inline_data.py vegas.html vegas_buildings.json
+python3 -I tools/build_route.py data_raw/osm.json vegas_buildings.json route.json   # then paste into BIKE_ROUTE_DM and PALM_ROUTE
+python3 -I tools/flatten_route.py vegas_buildings.json route.json               # then run inline_data.py again
+SKETCHFAB_TOKEN="$(cat .sketchfab_token)" python3 -I tools/fetch_sights.py sights_models
+sh tools/optimize_sights.sh
+sh tools/check.sh
+```
+
+## Known limits
+
+- Many building heights are estimated, and the procedural sights are stylized.
+- Sight names and model credits are not translated.
+- Not tested with a real ergometer.
