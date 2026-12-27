@@ -3,7 +3,8 @@
 ## Landmark 3D models (Sketchfab)
 
 Simplified, textures resized to 512 px (WebP), meshopt-compressed, rescaled and embedded in `sights_data.js`. The Trevi scan is cropped to the fountain,
-the lion's backdrop is removed and it is recoloured gold, the Bellagio model's fountain cones are hidden. No endorsement by the authors.
+the lion's backdrop is removed and it is recoloured gold, the Bellagio model's fountain cones are hidden, the Luxor model is
+reduced in height and its own sphinx is cut out. The sphinx scan is simplified (relief kept in a normal map, 2048 px) and repainted. No endorsement by the authors.
 
 | Key | Title | Author | Licence | Source |
 |---|---|---|---|---|
@@ -11,6 +12,7 @@ the lion's backdrop is removed and it is recoloured gold, the Bellagio model's f
 | bellagio | Bellagio, Las Vegas (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/bellagio-las-vegas-night-lit-dcbb36f96feb4dbebf665653e910dfbc |
 | eiffel | Eiffel Tower (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/eiffel-tower-night-lit-ba8a39a7219447a0b734a3d17b076d4f |
 | colosseum | Colosseum, Rome (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/colosseum-rome-night-lit-927b247480ed4628860abc2c2c05dead |
+| sphinx | Crystal Palace Sphinx | artfletch | CC Attribution | https://sketchfab.com/3d-models/crystal-palace-sphinx-d8993c32fab9429ab76a0ece0c16d3ed |
 | lion | high quality animated lion model | blam | CC Attribution | https://sketchfab.com/3d-models/high-quality-animated-lion-model-81cd3931a639402f9bc9a41391f634ec |
 | augustus | Augustus of Prima Porta - IA | VATICAN CITY | Arqueomodel3D | CC Attribution | https://sketchfab.com/3d-models/augustus-of-prima-porta-ia-vatican-city-42b5fd63307b48cfb073370be3ff259b |
 | trevi | Fontana di Trevi - Rome, Italy - 1732 | Raiz | CC Attribution | https://sketchfab.com/3d-models/fontana-di-trevi-rome-italy-1732-36bea7ec68844e0f94f2e2effa7e05eb |

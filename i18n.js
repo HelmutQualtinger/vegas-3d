@@ -27,6 +27,7 @@
     [' buildings', ' Gebäude', ' edifici', ' bâtiments', ' зданий'],
     ['Display options', 'Anzeigeoptionen', 'Opzioni di visualizzazione', "Options d'affichage", 'Параметры отображения'],
     ['Shadows', 'Schatten', 'Ombre', 'Ombres', 'Тени'],
+    ['Light effects (glow, colours)', 'Lichteffekte (Leuchten, Farben)', 'Effetti di luce (bagliore, colori)', 'Effets de lumière (halo, couleurs)', 'Световые эффекты (свечение, цвета)'],
     ['Streets and avenues', 'Straßen und Avenues', 'Strade e avenue', 'Rues et avenues', 'Улицы и авеню'],
     ['Labels', 'Beschriftungen', 'Etichette', 'Étiquettes', 'Подписи'],
     ['Traffic (cabs, buses, cars)', 'Verkehr (Taxis, Busse, Autos)', 'Traffico (taxi, autobus, auto)', 'Circulation (taxis, bus, voitures)', 'Транспорт (такси, автобусы, машины)'],

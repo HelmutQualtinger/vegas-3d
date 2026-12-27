@@ -10,6 +10,11 @@ opt sights_models/ship2/scene.gltf ship2 0.4
 opt sights_models/gondola/scene.gltf gondola 0.2                    # cloned several times on the Venetian canal
 # the lion is rigged and animated: keep every triangle, so that the skin stays intact
 g optimize sights_models/lion/scene.gltf sights_opt/lion.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false
+# the sphinx scan (2 million triangles): its relief goes into a normal map, the headdress is painted, then the mesh is simplified
+python3 -I tools/bake_sphinx.py sights_models/sphinx sights_models/sphinx_painted
+g optimize sights_models/sphinx_painted/scene.gltf sights_opt/sphinx_a.glb --compress false --texture-compress false --texture-size 2048 --simplify-ratio 0.035 --simplify-error 0.002
+g webp sights_opt/sphinx_a.glb sights_opt/sphinx_b.glb --quality 88
+g meshopt sights_opt/sphinx_b.glb sights_opt/sphinx.glb; rm sights_opt/sphinx_a.glb sights_opt/sphinx_b.glb
 # Trevi and Liberty use the old specular-glossiness materials, which three.js no longer reads
 g metalrough sights_models/trevi/scene.gltf sights_opt/trevi_mr.glb; opt sights_opt/trevi_mr.glb trevi 0.5; rm sights_opt/trevi_mr.glb
 # three models come from the Manhattan game (tools/restore_assets.sh takes them out of its sights_data.js)

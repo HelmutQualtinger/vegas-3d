@@ -36,7 +36,7 @@ Panel "Sky", or `?night=1&time=2026-12-26T19:30` (Las Vegas time).
 
 ## Sights
 
-Downloaded models: Luxor, Bellagio, Eiffel Tower, Colosseum, Trevi fountain, Augustus, Allegiant Stadium (procedural), MGM lion (sitting, animated: it rises and roars), two ships, Circus Circus tent, New York-New York.
+Downloaded models: Luxor, Sphinx (scan, repainted by `tools/bake_sphinx.py`; needs numpy, scipy and Pillow), Bellagio, Eiffel Tower, Colosseum, Trevi fountain, Augustus, Allegiant Stadium (procedural), MGM lion (sitting, animated: it rises and roars), two ships, Circus Circus tent, New York-New York.
 Procedural: Welcome sign, Excalibur, temple, Campanile, Doge's Palace, Rialto, High Roller, Sphere, clown sign, Adventuredome, STRAT, resort signs, fountains.
 Harry Reid airport: runways and taxiways from OpenStreetMap, a control tower and jumbo jets that take off and land.
 
