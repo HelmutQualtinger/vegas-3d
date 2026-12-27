@@ -23,7 +23,7 @@ Shared files come from [manhattan-3d](https://github.com/HelmutQualtinger/manhat
 ## Ride
 
 - Loop of about 20 km: Welcome sign, north on Las Vegas Boulevard to the STRAT, back on Sammy Davis Jr. and Frank Sinatra Drive to Russell Road (400 m north of the start).
-- Rules and settings as in Manhattan: same power physics, resistance levels 7 to 15, four companion riders, two white tigers, camera modes, ride log, traffic, sounds, night sky.
+- Rules and settings as in Manhattan: same power physics, resistance levels 7 to 15 (range adjustable in the Ergometer panel), four companion riders, two white tigers, camera modes, ride log, traffic, sounds, night sky.
 - Rat Pack radio: a ride plays an internet radio stream in the page: [Crooner Radio](https://www.croonerradio.fr/), Exclusively Frank Sinatra or [Ella Radio: Sinatra Style](https://www.ella-radio.de/). Station and on/off in the options.
 - Riders: glittering show cowboys with cowboy hats and rainbow trim, one colour each, glowing at night; your own rider wears a dark red jersey.
 - Camera button or V: drone behind you, three wide views circling you with the horizon in the middle, your own eyes, a close circling drone.

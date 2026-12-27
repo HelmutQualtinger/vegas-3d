@@ -74,6 +74,8 @@
       'Поездка в один конец по жёлтой полосе от паромного терминала Уайтхолл до Inwood Hill Nature Center на северной оконечности Манхэттена (около 22 км). Без тренажёра это симуляция: стрелки вверх/вниз задают скорость (Shift: шаг 5 км/ч).'],
     ['Weight rider + bike (kg)', 'Gewicht Fahrer + Rad (kg)', 'Peso ciclista + bici (kg)', 'Poids cycliste + vélo (kg)', 'Вес велосипедиста + велосипед (кг)'],
     ['Reference power of the four riders (W)', 'Referenzleistung der vier Mitfahrer (W)', 'Potenza di riferimento dei quattro ciclisti (W)', 'Puissance de référence des quatre coureurs (W)', 'Опорная мощность четырёх соперников (Вт)'],
+    ['Resistance levels from', 'Widerstandsstufen von', 'Livelli di resistenza da', 'Niveaux de résistance de', 'Уровни сопротивления от'],
+    ['to', 'bis', 'a', 'à', 'до'],
     ['Scatter of their power (%)', 'Streuung ihrer Leistung (%)', 'Dispersione della loro potenza (%)', 'Dispersion de leur puissance (%)', 'Разброс их мощности (%)'],
     ['Connect ergometer (Bluetooth)', 'Ergometer verbinden (Bluetooth)', 'Collega ergometro (Bluetooth)', "Connecter l'ergomètre (Bluetooth)", 'Подключить тренажёр (Bluetooth)'],
     ['Start ride', 'Fahrt starten', 'Avvia il percorso', 'Démarrer la course', 'Начать поездку'],
