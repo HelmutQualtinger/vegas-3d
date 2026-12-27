@@ -8,9 +8,8 @@ for k in luxor bellagio eiffel colosseum ship tent; do opt sights_models/$k/scen
 opt sights_models/augustus/scene.gltf augustus 0.03
 opt sights_models/ship2/scene.gltf ship2 0.4
 opt sights_models/gondola/scene.gltf gondola 0.2                    # cloned several times on the Venetian canal
-# the lion comes inside a backdrop sphere: drop that mesh
-python3 -I -c "import json;p='sights_models/lion/';g=json.load(open(p+'scene.gltf'));g['nodes'][1]['children']=[3];g['nodes'][2].pop('mesh',None);json.dump(g,open(p+'nobackdrop.gltf','w'))"
-opt sights_models/lion/nobackdrop.gltf lion
+# the lion is rigged and animated: keep every triangle, so that the skin stays intact
+g optimize sights_models/lion/scene.gltf sights_opt/lion.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false
 # Trevi and Liberty use the old specular-glossiness materials, which three.js no longer reads
 g metalrough sights_models/trevi/scene.gltf sights_opt/trevi_mr.glb; opt sights_opt/trevi_mr.glb trevi 0.5; rm sights_opt/trevi_mr.glb
 # three models come from the Manhattan game (tools/restore_assets.sh takes them out of its sights_data.js)

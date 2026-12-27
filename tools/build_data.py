@@ -32,7 +32,7 @@ HEIGHTS = {'Treasure Island Hotel and Casino': 30, 'Harrah\'s Las Vegas': 35, 'F
 
 # footprints replaced by detailed or procedural models in vegas.html: Luxor, Sphere, STRAT tower, Eiffel Tower, Campanile, Paris balloon,
 # Arc de Triomphe, Bellagio (tower and podium)
-DROP = {27858544, 976405284, 135457469, 27831699, 43875964, 364846544, 114697074, 25723909, 1599958, 114703388, 114716305}
+DROP = {27858544, 976405284, 135457469, 27831699, 43875964, 364846544, 114697074, 25723909, 1599958, 114703388, 114716305, 691478555}
 
 
 def num(v):

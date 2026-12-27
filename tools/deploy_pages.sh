@@ -2,7 +2,7 @@
 # Publish the playable page to GitHub Pages: run from the project folder after the assets exist (sh tools/restore_assets.sh).
 # The gh-pages branch is rebuilt as one commit each time, so old model files do not pile up; main stays without them.
 set -e
-FILES="vegas.html i18n.js sights_data.js rider_data.js tiger_data.js stars_data.js milkyway_data.js messier_images.js messier_photo_urls.js ATTRIBUTION.md og-image.jpg"
+FILES="vegas.html i18n.js sights_data.js rider_data.js tiger_data.js stars_data.js milkyway_data.js messier_images.js messier_photo_urls.js roar_data.js ATTRIBUTION.md og-image.jpg"
 REMOTE=$(git remote get-url origin)
 T=$(mktemp -d)
 for f in $FILES; do cp "$f" "$T/"; done        # only these files: never the token

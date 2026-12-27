@@ -74,6 +74,7 @@
       'Поездка в один конец по жёлтой полосе от паромного терминала Уайтхолл до Inwood Hill Nature Center на северной оконечности Манхэттена (около 22 км). Без тренажёра это симуляция: стрелки вверх/вниз задают скорость (Shift: шаг 5 км/ч).'],
     ['Weight rider + bike (kg)', 'Gewicht Fahrer + Rad (kg)', 'Peso ciclista + bici (kg)', 'Poids cycliste + vélo (kg)', 'Вес велосипедиста + велосипед (кг)'],
     ['Reference power of the four riders (W)', 'Referenzleistung der vier Mitfahrer (W)', 'Potenza di riferimento dei quattro ciclisti (W)', 'Puissance de référence des quatre coureurs (W)', 'Опорная мощность четырёх соперников (Вт)'],
+    ['Harry Reid Airport: runways and jumbo jets', 'Flughafen Harry Reid: Pisten und Jumbo-Jets', 'Aeroporto Harry Reid: piste e jumbo jet', 'Aéroport Harry Reid : pistes et jumbo-jets', 'Аэропорт Гарри Рида: полосы и авиалайнеры'],
     ['Resistance levels from', 'Widerstandsstufen von', 'Livelli di resistenza da', 'Niveaux de résistance de', 'Уровни сопротивления от'],
     ['to', 'bis', 'a', 'à', 'до'],
     ['Scatter of their power (%)', 'Streuung ihrer Leistung (%)', 'Dispersione della loro potenza (%)', 'Dispersion de leur puissance (%)', 'Разброс их мощности (%)'],

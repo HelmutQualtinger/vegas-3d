@@ -11,7 +11,7 @@ the lion's backdrop is removed and it is recoloured gold, the Bellagio model's f
 | bellagio | Bellagio, Las Vegas (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/bellagio-las-vegas-night-lit-dcbb36f96feb4dbebf665653e910dfbc |
 | eiffel | Eiffel Tower (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/eiffel-tower-night-lit-ba8a39a7219447a0b734a3d17b076d4f |
 | colosseum | Colosseum, Rome (night lit) | Dimiter | CC Attribution | https://sketchfab.com/3d-models/colosseum-rome-night-lit-927b247480ed4628860abc2c2c05dead |
-| lion | Golden Lion Sitting OBJ Low Poly FREE | Lady Lion Studios | CC Attribution | https://sketchfab.com/3d-models/golden-lion-sitting-obj-low-poly-free-3871e0b2431d4ae3a0ac251a7a3187f9 |
+| lion | high quality animated lion model | blam | CC Attribution | https://sketchfab.com/3d-models/high-quality-animated-lion-model-81cd3931a639402f9bc9a41391f634ec |
 | augustus | Augustus of Prima Porta - IA | VATICAN CITY | Arqueomodel3D | CC Attribution | https://sketchfab.com/3d-models/augustus-of-prima-porta-ia-vatican-city-42b5fd63307b48cfb073370be3ff259b |
 | trevi | Fontana di Trevi - Rome, Italy - 1732 | Raiz | CC Attribution | https://sketchfab.com/3d-models/fontana-di-trevi-rome-italy-1732-36bea7ec68844e0f94f2e2effa7e05eb |
 | ship | Pirate Ship | Oleg Muzyka | CC Attribution | https://sketchfab.com/3d-models/pirate-ship-fe0ea2cee119476fb1a7524d5ff380dc |
@@ -26,7 +26,7 @@ CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 ## Map and terrain
 
-Buildings, streets, lakes, pools and parks: (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright).
+Buildings, streets, lakes, pools, parks, runways and taxiways: (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright).
 Heights: AWS Open Data "Terrain Tiles" (https://registry.opendata.aws/terrain-tiles/).
 
 ## Messier photographs (NASA / ESA public domain, plus CC0 and CC BY 4.0)
@@ -102,6 +102,10 @@ licensed CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: idle 
 ## Stars
 
 [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD-3-Clause). three.js: MIT.
+
+## Sounds
+
+Lion roar: [recording](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) by the Wikimedia Commons user த*உழவன், public domain (converted to mono MP3).
 
 ## Live data on the zeppelin
 

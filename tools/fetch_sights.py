@@ -10,7 +10,7 @@ UA = 'Mozilla/5.0'
 OK = {'CC Attribution', 'CC0 Public Domain'}
 MODELS = {'luxor': '7517e308471140bf86e9220d2e12dbfe', 'bellagio': 'dcbb36f96feb4dbebf665653e910dfbc',
           'eiffel': 'ba8a39a7219447a0b734a3d17b076d4f', 'colosseum': '927b247480ed4628860abc2c2c05dead',
-          'sphinx': 'd8993c32fab9429ab76a0ece0c16d3ed', 'lion': '3871e0b2431d4ae3a0ac251a7a3187f9',
+          'sphinx': 'd8993c32fab9429ab76a0ece0c16d3ed', 'lion': '81cd3931a639402f9bc9a41391f634ec',
           'augustus': '42b5fd63307b48cfb073370be3ff259b', 'trevi': '36bea7ec68844e0f94f2e2effa7e05eb',
           'ship': 'fe0ea2cee119476fb1a7524d5ff380dc', 'ship2': '58dc459da0f6454abcc2b9a13eb00954',
           'gondola': '96b119c7b37643f0ab198b50e22ae906', 'tent': '8908c5144b9349c4a98c89895bd3c26a',
